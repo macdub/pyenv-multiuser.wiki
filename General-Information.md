@@ -1,5 +1,3 @@
-# General Information
-
 ## Description
 The pyenv tool is an excellent method for maintaining multiple versions of python on the same system as well as simplifying the methods of creating virtual environments around those python versions. The one caveat is it isn't great at being used in a multi-user environment such as the enterprise realm where it is useful to have developers use the same environments for their development. This could be solved through the sharing of requirements.txt files and setting up the environment at an individual level, however this could lead to divergent environments between developers. Library versions could end up out of sync, new or removed libraries may not be communicated consistently, and more like issues.
 
