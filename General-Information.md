@@ -43,7 +43,6 @@ In either case, the key is the environment variable *PYENV_LOCAL_SHIM*. The user
 # example profile setup
 export PYENV_LOCAL_SHIM="$HOME/.pyenv_local_shim"
 export PATH="$PYENV_LOCAL_SHIM:$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init -)"
 eval "$(pyenv virtualenv-init -)"
 ```
 
@@ -65,3 +64,9 @@ This command is used to setup the individual user's local shim directory. It is 
 pyenv multiuser update
 ```
 This command is used to update the pyenv environment and expects that the **pyenv-update** plugin is installed. This command should be used over the standard `pyenv update` command when using the **pyenv-multiuser** plugin. Since this plugin makes code changes to the pyenv install, `pyenv update` will fail due to it finding a dirty repo. This command will restore the base code to avoid the dirty repo issue. Once the update is complete, it will reapply the changes needed to have the plugin work as normal.
+
+### *uninstall*
+```
+pyenv multiuser uninstall
+```
+This command is used to uninstall the pyenv-multiuser plugin. Similar to the update command, it will restore the files that it changed to the pyenv base code. Then it will remove the pyenv-multiuser plugin restoring the standard pyenv functionality. At this point the `$PYENV_LOCAL_SHIM` directory and environment variable can be removed; the profile can be updated to omit the `$PYENV_LOCAL_SHIM` from the path as well.
